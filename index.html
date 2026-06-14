@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Mardle Canaries Micropub | Craft Beer & NCFC Community Pub, Norwich</title>
+<meta name="description" content="Norwich's home of premium craft beer and NCFC community spirit. Good Beer Guide listed micropub with rotating taps, match-day events, and monthly craft beer subscriptions.">
+<meta name="keywords" content="craft beer Norwich, micropub Norfolk, NCFC pub, Norwich City football pub, craft beer subscription, best pub Norwich">
+<meta property="og:title" content="The Mardle Canaries Micropub | Norwich">
+<meta property="og:description" content="Where craft meets community — premium beer, NCFC spirit, and neighbourly gatherings in the heart of Norfolk.">
+<meta property="og:type" content="website">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --amber: #C67B2D;
+  --amber-light: #E8A84C;
+  --amber-dark: #9A5F1C;
+  --cream: #FDF6EC;
+  --cream-alt: #F8ECD8;
+  --charcoal: #2D2D2D;
+  --charcoal-light: #4A4A4A;
+  --yellow: #FFF200;
+  --sage: #4A7C59;
+  --sage-dark: #3A6346;
+  --white: #FFFFFF;
+  --border: #E8DCC8;
+  --shadow: 0 4px 20px rgba(45,45,45,0.08);
+  --shadow-lg: 0 8px 40px rgba(45,45,45,0.12);
+  --radius: 16px;
+  --radius-sm: 8px;
+  --transition: 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  color: var(--charcoal);
+  background: var(--cream);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+  line-height: 1.25;
+}
+
+h1 { font-size: clamp(2.6rem, 5vw, 4rem); font-weight: 800; }
+h2 { font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 700; }
+h3 { font-size: 1.25rem; font-weight: 600; }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* NAVIGATION */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(253, 246, 236, 0.95);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+.nav.scrolled { box-shadow: 0 2px 20px rgba(45,45,45,0.08); }
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--amber-dark);
+  text-decoration: none;
+}
+.nav-logo .icon {
+  width: 36px;
+  height: 36px;
+  background: var(--amber);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.1rem;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--charcoal-light);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--amber);
+  transition: width var(--transition);
+}
+.nav-links a:hover { color: var(--amber); }
+.nav-links a:hover::after { width: 100%; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.hamburger span {
+  width: 24px;
+  height: 2px;
+  background: var(--charcoal);
+  transition: var(--transition);
+  border-radius: 1px;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: url('images/pub-interior.png') center/cover no-repeat;
+  position: relative;
+  overflow: hidden;
+  padding-top: 72px;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(20,10,2,0.85) 0%, rgba(30,15,5,0.75) 50%, rgba(15,8,2,0.9) 100%);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(to top, var(--cream), transparent);
+}
+.hero .container {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  padding-top: 40px;
+  padding-bottom: 80px;
+}
+.hero-text {
+  color: var(--cream);
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(198,123,45,0.2);
+  border: 1px solid rgba(198,123,45,0.4);
+  color: var(--amber-light);
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 28px;
+  letter-spacing: 0.5px;
+}
+.hero-text h1 {
+  margin-bottom: 8px;
+}
+.hero-text h1 span {
+  display: block;
+  font-size: clamp(1.5rem, 2.5vw, 1.8rem);
+  font-weight: 400;
+  color: var(--yellow);
+  font-style: italic;
+  margin-bottom: 4px;
+}
+.hero-text .subtitle {
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  color: rgba(253, 246, 236, 0.75);
+  margin-bottom: 36px;
+  line-height: 1.7;
+  max-width: 480px;
+}
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: 100px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: all var(--transition);
+}
+.btn-primary {
+  background: var(--amber);
+  color: white;
+}
+.btn-primary:hover { background: var(--amber-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(198,123,45,0.35); }
+.btn-outline {
+  background: transparent;
+  color: var(--cream);
+  border: 2px solid rgba(253,246,236,0.3);
+}
+.btn-outline:hover { border-color: var(--yellow); color: var(--yellow); transform: translateY(-2px); }
+.btn-sage {
+  background: var(--sage);
+  color: white;
+}
+.btn-sage:hover { background: var(--sage-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(74,124,89,0.35); }
+.hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-image-wrapper {
+  position: relative;
+  animation: float 6s ease-in-out infinite;
+}
+.hero-image-wrapper img {
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid rgba(253,246,236,0.15);
+  box-shadow: 0 0 60px rgba(198,123,45,0.3), 0 0 120px rgba(198,123,45,0.1);
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+/* SECTION */
+.section {
+  padding: 100px 0;
+}
+.section-label {
+  display: inline-block;
+  color: var(--amber);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.section-header h2 { margin-bottom: 16px; }
+.section-header p {
+  font-size: 1.1rem;
+  color: var(--charcoal-light);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* STORY */
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.story-image {
+  border-radius: var(--radius);
+  aspect-ratio: 4/3;
+  position: relative;
+  overflow: hidden;
+}
+.story-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.story-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(74,44,20,0.4), transparent 50%);
+}
+.story-image-caption {
+  position: absolute;
+  bottom: 20px;
+  left: 24px;
+  right: 24px;
+  color: var(--cream);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-style: italic;
+  z-index: 2;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+.story-image-caption span {
+  display: block;
+  font-size: 0.85rem;
+  font-family: 'Inter', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  margin-top: 4px;
+  opacity: 0.85;
+}
+.story-text h3 { margin-bottom: 16px; font-size: 1.4rem; }
+.story-text p { color: var(--charcoal-light); margin-bottom: 16px; }
+
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+  padding: 28px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.stat { text-align: center; }
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--amber);
+}
+.stat-label { font-size: 0.8rem; color: var(--charcoal-light); margin-top: 4px; font-weight: 500; }
+
+.beers-showcase {
+  text-align: center;
+  margin: 48px 0 0;
+}
+.beers-showcase img {
+  max-width: 500px;
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  object-fit: cover;
+  height: 300px;
+}
+.beers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.beer-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 32px 24px;
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+}
+.beer-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--amber), var(--amber-light));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
+}
+.beer-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+.beer-card:hover::before { transform: scaleX(1); }
+.beer-emoji { font-size: 2.2rem; margin-bottom: 16px; display: block; }
+.beer-card .abv {
+  display: inline-block;
+  background: var(--cream-alt);
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--amber-dark);
+  margin-bottom: 12px;
+}
+.beer-card h3 { margin-bottom: 8px; }
+.beer-card p { color: var(--charcoal-light); font-size: 0.9rem; }
+
+/* EVENTS */
+.events-banner {
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 48px;
+  box-shadow: var(--shadow-lg);
+}
+.events-banner img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  display: block;
+}
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.event-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+}
+.event-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.event-card-header {
+  padding: 28px 24px 20px;
+  text-align: center;
+}
+.event-icon {
+  width: 56px; height: 56px;
+  background: var(--cream-alt);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 1.6rem;
+}
+.event-card-body { padding: 0 24px 24px; text-align: center; }
+.event-card-body h3 { margin-bottom: 12px; }
+.event-card-body p { color: var(--charcoal-light); font-size: 0.9rem; }
+.event-tag {
+  display: inline-block;
+  background: var(--amber);
+  color: white;
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+
+/* SUBSCRIBE */
+.subscribe-section {
+  background: var(--charcoal);
+  color: var(--cream);
+}
+.subscribe-section .section-label { color: var(--amber-light); }
+.subscribe-section h2 { color: var(--cream); }
+.subscribe-section .section-header p { color: rgba(253,246,236,0.7); }
+.subscribe-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.subscribe-visual {
+  border-radius: var(--radius);
+  aspect-ratio: 1;
+  overflow: hidden;
+  position: relative;
+}
+.subscribe-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.subscribe-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(45,45,45,0.5), transparent 40%);
+}
+.subscribe-box-inner {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  padding: 40px 20px 28px;
+  z-index: 2;
+}
+.subscribe-box-inner .box-icon { font-size: 4rem; margin-bottom: 16px; display: block; }
+.subscribe-box-inner h3 { color: var(--cream); font-size: 1.6rem; }
+.subscribe-text h2 { font-size: 2rem; margin-bottom: 16px; color: var(--cream); }
+.subscribe-text p { color: rgba(253,246,236,0.75); margin-bottom: 24px; }
+.features-list {
+  list-style: none;
+  margin-bottom: 32px;
+}
+.features-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  color: rgba(253,246,236,0.85);
+  font-size: 0.95rem;
+}
+.features-list li::before {
+  content: '✓';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px; height: 24px;
+  background: var(--sage);
+  color: white;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.price-tag {
+  display: inline-block;
+  color: var(--yellow);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-left: 4px;
+}
+
+/* VISIT */
+.visit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+.location-card {
+  border-radius: var(--radius);
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+}
+.location-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.location-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20,10,4,0.85) 0%, rgba(20,10,4,0.3) 50%, rgba(20,10,4,0.05) 100%);
+  display: flex;
+  align-items: flex-end;
+}
+.location-card-content {
+  padding: 32px;
+  color: var(--cream);
+}
+.location-card-content .location-pin {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 12px;
+}
+.location-card-content h3 {
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+  color: var(--cream);
+}
+.location-card-content p {
+  font-size: 0.95rem;
+  opacity: 0.85;
+  line-height: 1.6;
+}
+.visit-info h2 { margin-bottom: 24px; }
+.info-block {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+.info-icon {
+  width: 44px; height: 44px;
+  background: var(--cream-alt);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  color: var(--amber);
+}
+.info-text h4 { font-size: 0.95rem; margin-bottom: 4px; }
+.info-text p { color: var(--charcoal-light); font-size: 0.9rem; white-space: pre-line; }
+.social-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+.social-link {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--cream-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all var(--transition);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--charcoal-light);
+}
+.social-link:hover { background: var(--amber); color: white; transform: translateY(-3px); }
+
+.newsletter {
+  margin-top: 32px;
+  padding: 28px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.newsletter h4 { margin-bottom: 8px; }
+.newsletter p { color: var(--charcoal-light); font-size: 0.9rem; margin-bottom: 16px; }
+.newsletter-form { display: flex; gap: 12px; }
+.newsletter-form input {
+  flex: 1;
+  padding: 12px 18px;
+  border: 2px solid var(--border);
+  border-radius: 100px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color var(--transition);
+}
+.newsletter-form input:focus { border-color: var(--amber); }
+
+/* FOOTER */
+.footer {
+  background: var(--charcoal);
+  color: rgba(253,246,236,0.6);
+  padding: 40px 0;
+  text-align: center;
+}
+.footer .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.footer-tagline {
+  color: var(--amber-light);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+.footer p { font-size: 0.85rem; }
+.footer-social { display: flex; gap: 16px; margin: 8px 0; }
+.footer-social a {
+  color: rgba(253,246,236,0.5);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color var(--transition);
+}
+.footer-social a:hover { color: var(--amber-light); }
+
+/* BACK TO TOP */
+.back-to-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 48px; height: 48px;
+  background: var(--amber);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(198,123,45,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition);
+  z-index: 999;
+}
+.back-to-top.visible { opacity: 1; visibility: visible; }
+.back-to-top:hover { background: var(--amber-dark); transform: translateY(-3px); }
+
+/* COOKIE BANNER */
+.cookie-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--charcoal);
+  color: var(--cream);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  z-index: 1001;
+  font-size: 0.85rem;
+  transform: translateY(100%);
+  transition: transform 0.5s ease;
+}
+.cookie-banner.show { transform: translateY(0); }
+.cookie-banner p { color: rgba(253,246,236,0.75); }
+.cookie-banner a { color: var(--amber-light); }
+.cookie-btn {
+  padding: 8px 20px;
+  background: var(--amber);
+  color: white;
+  border: none;
+  border-radius: 100px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--transition);
+}
+.cookie-btn:hover { background: var(--amber-dark); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: rgba(253,246,236,0.98);
+    backdrop-filter: blur(16px);
+    padding: 24px;
+    gap: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hamburger { display: flex; }
+  .hero .container { grid-template-columns: 1fr; text-align: center; }
+  .hero-text .subtitle { max-width: 100%; }
+  .hero-buttons { justify-content: center; }
+  .hero-visual { display: none; }
+  .story-grid { grid-template-columns: 1fr; }
+  .story-image { aspect-ratio: 3/2; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .beers-grid { grid-template-columns: 1fr 1fr; }
+  .events-grid { grid-template-columns: 1fr; }
+  .subscribe-grid { grid-template-columns: 1fr; }
+  .visit-grid { grid-template-columns: 1fr; }
+  .newsletter-form { flex-direction: column; }
+}
+
+@media (max-width: 560px) {
+  .beers-grid { grid-template-columns: 1fr; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 20px; }
+  .section { padding: 60px 0; }
+  .section-header { margin-bottom: 36px; }
+  .hero { min-height: auto; padding: 100px 0 60px; }
+  .hero-text h1 { font-size: 2rem; }
+  .hero-text h1 span { font-size: 1.3rem; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <span class="icon">🍻</span> Mardle Canaries
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#beers">Beers</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#subscribe">Subscribe</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-text">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px;">
+        <div class="hero-badge" style="margin-bottom:0;">★ Good Beer Guide Listed</div>
+        <div class="hero-badge" style="margin-bottom:0;background:rgba(255,242,0,0.15);border-color:rgba(255,242,0,0.4);color:#FFF200;">⚽ NCFC Community Pub</div>
+      </div>
+      <h1>
+        <span>Where Craft Meets</span>
+        Community
+      </h1>
+      <p class="subtitle">
+        Norwich's home of premium craft beer, NCFC match-day spirit, and neighbourly gatherings — right in the heart of Norfolk.
+      </p>
+      <div class="hero-buttons">
+        <a href="#beers" class="btn btn-primary">Explore Our Beers</a>
+        <a href="#events" class="btn btn-outline">Join Us Match Day</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-image-wrapper">
+        <img src="images/beer-pour.png" alt="Craft beer being poured from a brass tap" loading="eager">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR STORY -->
+<section class="section" id="story">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Discover</span>
+      <h2>Our Story</h2>
+      <p>Where Norfolk tradition meets craft beer passion and football fandom.</p>
+    </div>
+    <div class="story-grid">
+      <div class="story-image">
+        <img src="images/black-friar-pub.jpg" alt="Historic British pub — The Black Friar, London" loading="lazy">
+        <div class="story-image-caption">"Mardle"<br><span>— idle chat, Norfolk dialect</span></div>
+      </div>
+      <div class="story-text">
+        <h3>A pub built on conversation and community</h3>
+        <p>The name "Mardle" comes from an old Norfolk dialect word meaning "idle chat" — because great conversations start over great beer. Paired with "Canaries," the beloved nickname of Norwich City Football Club, The Mardle Canaries Micropub is where craft beer passion meets local pride.</p>
+        <p>Located in the vibrant heart of Norwich, we offer an intimate, authentic pub experience with carefully curated craft beers, warm company, and the electric energy of match-day camaraderie. No TVs on the walls, no blaring music — just real beer, real people, and real connection.</p>
+        <img src="images/ncfc-logo.png" alt="Norwich City FC official logo" style="height:80px;margin-top:12px;opacity:0.8;">
+      </div>
+    </div>
+    <div class="stats-bar">
+      <div class="stat">
+        <div class="stat-number">15+</div>
+        <div class="stat-label">Rotating Craft Beers</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">26</div>
+        <div class="stat-label">Cosy Seats</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">2025</div>
+        <div class="stat-label">Established</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">★★★★★</div>
+        <div class="stat-label">Good Beer Guide Listed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR BEERS -->
+<section class="section" id="beers" style="background: var(--white);">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">On Tap</span>
+      <h2>What's Pouring</h2>
+      <p>We rotate our taps weekly to bring you the finest craft beers from Norfolk and beyond. From bold IPAs to smooth stouts, there's always something new to discover — including low and no-alcohol options for the mindful drinker.</p>
+    </div>
+    <div class="beers-grid">
+      <div class="beer-card">
+        <span class="beer-emoji">🍯</span>
+        <span class="abv">ABV 4.2%</span>
+        <h3>Norfolk Gold</h3>
+        <p>Golden Ale — A crisp, refreshing local favourite with honey and citrus notes. The perfect introduction to Norfolk craft.</p>
+      </div>
+      <div class="beer-card">
+        <span class="beer-emoji">🌴</span>
+        <span class="abv">ABV 5.8%</span>
+        <h3>Canary IPA</h3>
+        <p>India Pale Ale — Bold and hoppy, just like match day. Tropical fruit aroma with a satisfying bitter finish.</p>
+      </div>
+      <div class="beer-card">
+        <span class="beer-emoji">🍂</span>
+        <span class="abv">ABV 3.6%</span>
+        <h3>Mardle Mild</h3>
+        <p>Dark Mild — Smooth, malty, and endlessly drinkable. The perfect session beer for long conversations.</p>
+      </div>
+      <div class="beer-card">
+        <span class="beer-emoji">🪵</span>
+        <span class="abv">ABV 8.0%</span>
+        <h3>Barrel-Aged Stout</h3>
+        <p>Imperial Stout — Rich chocolate and coffee flavours, aged in oak for depth and complexity.</p>
+      </div>
+      <div class="beer-card">
+        <span class="beer-emoji">🌿</span>
+        <span class="abv">0.0 – 0.5%</span>
+        <h3>Low & No Range</h3>
+        <p>Rotating selection of craft alcohol-free beers and low-ABV IPAs for the mindful drinker.</p>
+      </div>
+      <div class="beer-card">
+        <span class="beer-emoji">🎯</span>
+        <span class="abv">Rotating</span>
+        <h3>Guest Tap</h3>
+        <p>Something new every week — ask our team what's pouring. Always a surprise worth discovering.</p>
+      </div>
+    </div>
+    <div class="beers-showcase">
+      <img src="images/craft-beer-pub.jpg" alt="Craft beer pub interior with beer taps" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="section" id="events">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">What's On</span>
+      <h2>Events at Mardle</h2>
+      <p>From NCFC match-day gatherings to community quiz nights, there's always something brewing at The Mardle Canaries.</p>
+    </div>
+    <div class="events-banner">
+      <img src="images/fans-in-pub.jpg" alt="Football fans watching a match together at a British pub" loading="lazy">
+    </div>
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-card-header">
+          <span class="event-tag">Every Match Day</span>
+          <div class="event-icon"><img src="images/ncfc-logo.png" alt="NCFC" style="width:48px;height:48px;"></div>
+          <h3>Match Day at Mardle</h3>
+        </div>
+        <div class="event-card-body">
+          <p>Join fellow Canaries supporters for pre-match pints, half-time banter, and post-match analysis. Special match-day beer deals and themed decor for every Norwich City game. OTBC!</p>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-card-header">
+          <span class="event-tag">Thursdays 7:30 PM</span>
+          <div class="event-icon">🧠</div>
+          <h3>Community Quiz Night</h3>
+        </div>
+        <div class="event-card-body">
+          <p>Test your knowledge every Thursday evening. Craft beer prizes, pub snacks, and bragging rights up for grabs. Teams of up to 4 — no booking required.</p>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-card-header">
+          <span class="event-tag">Last Friday Monthly</span>
+          <div class="event-icon">🍺</div>
+          <h3>Meet the Brewer</h3>
+        </div>
+        <div class="event-card-body">
+          <p>Monthly tasting sessions with brewers from Norfolk's best craft breweries. Sample exclusive batches and learn the stories behind the beer. Spaces limited — book ahead.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIBE -->
+<section class="section subscribe-section" id="subscribe">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Subscription</span>
+      <h2>The Mardle Box</h2>
+      <p>Monthly craft beer delivered to your door. Exclusive brews, tasting notes, and members-only pub discounts.</p>
+    </div>
+    <div class="subscribe-grid">
+      <div class="subscribe-visual">
+        <img src="images/craft-beer-pub.jpg" alt="Craft beer pub interior with beer taps" loading="lazy">
+      </div>
+      <div class="subscribe-text">
+        <h2>Can't make it to the pub every week?</h2>
+        <p>Let us bring the craft to you. Our monthly Mardle Box delivers 6 hand-picked craft beers to your door, including exclusive brews, tasting notes, and a members-only discount for pub visits. Choose from our Classic Box or the Explorer Box for rare and limited releases.</p>
+        <ul class="features-list">
+          <li>6 Hand-Selected Beers Each Month</li>
+          <li>Exclusive Brews Not Available Elsewhere</li>
+          <li>10% Off All Pub Visits</li>
+          <li>Free Delivery Across Norwich</li>
+        </ul>
+        <a href="#visit" class="btn btn-sage">Start Your Subscription <span class="price-tag">From £25/month</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT US -->
+<section class="section" id="visit" style="background: var(--white);">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Find Us</span>
+      <h2>Come Mardle With Us</h2>
+      <p>Pop in for a pint, a chat, and a taste of the finest craft beer Norwich has to offer.</p>
+    </div>
+    <div class="visit-grid">
+      <div class="location-card">
+        <img src="images/black-friar-pub.jpg" alt="Traditional British pub exterior in Norwich" loading="lazy">
+        <div class="location-card-overlay">
+          <div class="location-card-content">
+            <span class="location-pin">📍</span>
+            <h3>Find Us in Norwich</h3>
+            <p>42 St. Benedicts Street<br>Norwich, Norfolk<br>NR2 4PG</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=42+St+Benedicts+Street+Norwich+NR2+4PG" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:16px;">Get Directions ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="visit-info">
+        <div class="info-block">
+          <div class="info-icon">📍</div>
+          <div class="info-text">
+            <h4>Address</h4>
+            <p>42 St. Benedicts Street<br>Norwich, Norfolk<br>NR2 4PG</p>
+          </div>
+        </div>
+        <div class="info-block">
+          <div class="info-icon">🕐</div>
+          <div class="info-text">
+            <h4>Opening Hours</h4>
+            <p>Mon – Thu: 4PM – 11PM<br>Fri – Sat: 12PM – 12AM<br>Sunday: 12PM – 10PM</p>
+          </div>
+        </div>
+        <div class="info-block">
+          <div class="info-icon">📧</div>
+          <div class="info-text">
+            <h4>Get in Touch</h4>
+            <p>hello@mardlecanaries.co.uk<br>01603 555 123</p>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram">IG</a>
+          <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+          <a href="#" class="social-link" aria-label="Untappd">UT</a>
+          <a href="#" class="social-link" aria-label="Facebook">FB</a>
+        </div>
+        <div class="newsletter">
+          <h4>Stay in the Loop</h4>
+          <p>Beers, events, and Canaries banter — straight to your inbox.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thanks for subscribing! 🍻');">
+            <input type="email" placeholder="your@email.com" required>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <p class="footer-tagline">#MardleCanaries</p>
+    <div class="footer-social">
+      <a href="#">Instagram</a>
+      <a href="#">Twitter</a>
+      <a href="#">Untappd</a>
+      <a href="#">Facebook</a>
+    </div>
+    <p>&copy; 2025 The Mardle Canaries Micropub. Proudly independent. Proudly Norwich.</p>
+    <p style="font-size:0.7rem;opacity:0.5;margin-top:8px;">Photos: Ewan Munro (CC BY-SA 2.0) via Wikimedia Commons · NCFC crest: Norwich City FC (editorial use only)</p>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+<div class="cookie-banner" id="cookieBanner">
+  <p>We use cookies to enhance your browsing experience. By continuing, you agree to our <a href="#">privacy policy</a>.</p>
+  <button class="cookie-btn" onclick="document.getElementById('cookieBanner').classList.remove('show')">Accept</button>
+</div>
+
+<script>
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile menu
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('open'));
+});
+
+// Back to top
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  backToTop.classList.toggle('visible', window.scrollY > 600);
+});
+backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// Cookie banner
+setTimeout(() => document.getElementById('cookieBanner').classList.add('show'), 1500);
+
+// Fade-in on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.beer-card, .event-card, .story-image, .subscribe-visual, .stat').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(30px)';
+  el.style.transition = 'all 0.6s cubic-bezier(0.25, 0.1, 0.25, 1)';
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
